@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<!-- 
+  <!DOCTYPE html> মানে হলো ব্রাউজারকে বলা: "এটা HTML5 ডকুমেন্ট"
+  এটা প্রতিটা HTML ফাইলের একদম প্রথম লাইনে থাকতেই হবে।
+-->
+<html lang="en">
+<!-- 
+  <html> ট্যাগ হলো পুরো পেজের root (শুরু)।
+  lang="en" মানে পেজের ভাষা ইংরেজি।
+-->
+
+<head>
+  <!-- 
+    <head> এর ভিতরে থাকে পেজের meta information — 
+    এগুলো ব্রাউজারে দেখা যায় না, কিন্তু পেজের জন্য গুরুত্বপূর্ণ।
+  -->
+
+  <meta charset="UTF-8">
+  <!-- charset="UTF-8" মানে সব ধরনের character (বাংলা, ইমোজি সব) support করবে -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- এটা মোবাইলে পেজ ঠিকমতো দেখানোর জন্য লাগে (responsive) -->
+
+  <title>Istiak Ahmed - Personal Homepage</title>
+  <!-- <title> হলো ব্রাউজারের tab এ যে নাম দেখায় সেটা -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- 
+    এটা হলো EXTERNAL CSS — আলাদা style.css ফাইল থেকে styling আনছে।
+    Assignment এ বলা হয়েছে external CSS ব্যবহার করতে হবে।
+  -->
+
+  <!-- ========== INTERNAL CSS (Assignment Requirement) ========== -->
+  <style>
+    /* 
+      INTERNAL CSS — <style> ট্যাগের ভিতরে CSS লেখা।
+      Assignment বলেছে internal CSS ব্যবহার করতে হবে।
+      ছোটখাটো override ও special styling এখানে রাখছি।
+    */
+    .quote-box {
+      background-color: var(--quote-bg);
+      border-left: 4px solid var(--quote-border);
+      padding: 22px 28px;
+      margin: 22px 0;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-intro {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .info-accent {
+      border-left: 3px solid var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== TOP SOCIAL BAR ==================== -->
+  <div class="top-bar">
+    <div class="top-bar-content">
+      <a href="https://github.com/istiak133" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/istiak-ahmed-undefined-5b0891395/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER SECTION ==================== -->
+  <!-- 
+    <header> হলো পেজের উপরের অংশ — নাম, ছবি, navigation এখানে থাকে।
+  -->
+  <header class="main-header">
+    <img src="photo.jpg" alt="Photo of Istiak Ahmed" class="profile-photo">
+    <!-- ছবি আগে দিলাম — professional look পেতে -->
+
+    <h1>Istiak Ahmed</h1>
+    <!-- <h1> হলো সবচেয়ে বড় heading। তোমার নাম এখানে। -->
+
+    <p class="subtitle">Computer Science & Engineering | BRAC University</p>
+    <p>Aspiring Developer &bull; Tech Enthusiast &bull; Lifelong Learner</p>
+    <!-- 
+      <img> দিয়ে ছবি দেখানো হয়।
+      src="photo.jpg" = ছবির ফাইলের নাম (locally stored — Assignment এর requirement)
+      alt="..." = ছবি লোড না হলে এই text দেখাবে
+      class="profile-photo" = CSS দিয়ে style করার জন্য একটা নাম দিলাম
+    -->
+  </header>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <!-- 
+    <nav> হলো navigation bar — এখান থেকে পেজের বিভিন্ন section এ যেতে পারবে।
+    এগুলো হলো ANCHOR LINKS — #about লিখলে নিচে id="about" section এ jump করবে।
+  -->
+  <nav class="navbar">
+    <a href="#about">About Me</a>
+    <!-- 
+      <a> হলো link/anchor tag। 
+      href="#about" মানে = এই পেজেরই id="about" সেকশনে যাও (Anchor Link)
+    -->
+    <a href="#education">Education</a>
+    <a href="#skills">Technical Skills</a>
+    <a href="#favorites">Favorites</a>
+    <a href="#links">Useful Links</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#contact">Contact</a>
+    <a href="hobbies.html">My Hobbies</a>
+    <!-- 
+      href="hobbies.html" = এটা INTERNAL LINK — 
+      তোমার ওয়েবসাইটের আরেকটা পেজে নিয়ে যাবে।
+    -->
+  </nav>
+
+  <!-- ==================== ABOUT ME SECTION ==================== -->
+  <section id="about">
+    <!--
+      <section> দিয়ে পেজকে ভাগ করা হয়।
+      id="about" দিলাম যাতে navigation থেকে এখানে jump করতে পারে।
+    -->
+    <h2>About Me</h2>
+    <!-- <h2> হলো দ্বিতীয় সবচেয়ে বড় heading। Section এর title হিসেবে ব্যবহার করি। -->
+
+    <p>
+      Hello! I am <strong>Istiak Ahmed</strong>, a passionate Computer Science student at
+      <!-- <strong> দিয়ে text BOLD করা হয় -->
+      <a href="https://www.bracu.ac.bd" target="_blank" rel="noopener">BRAC University</a>.
+      <!-- 
+        এটা EXTERNAL LINK — বাইরের ওয়েবসাইটে যাবে।
+        target="_blank" মানে নতুন tab এ খুলবে।
+        rel="noopener" = security best practice — নতুন tab যাতে parent কে access করতে না পারে।
+        Assignment বলেছে BRACU এর link থাকতে হবে।
+        এবং এটা একটা বাক্যের মধ্যে embedded link (Assignment requirement)!
+      -->
+      I love exploring new technologies, building web applications, and solving problems.
+    </p>
+
+    <p>
+      I am currently pursuing my undergraduate degree and have a keen interest in
+      <em>web development</em>, <em>data science</em>, and <em>artificial intelligence</em>.
+      <!-- <em> দিয়ে text ITALIC করা হয় -->
+    </p>
+
+    <!-- ===== FAVORITE QUOTE (Assignment Requirement) ===== -->
+    <div class="quote-box">
+      <!-- 
+        <div> হলো একটা container — এটা নিজে কিছু করে না, 
+        শুধু content কে group করে CSS style করার জন্য।
+        class="quote-box" — উপরে internal CSS তে এটা style করেছি।
+      -->
+      <p>"The only way to do great work is to love what you do." — <strong>Steve Jobs</strong></p>
+    </div>
+  </section>
+
+  <!-- ==================== PERSONAL INFO SECTION ==================== -->
+  <section id="personal-info">
+    <h2>Personal Info</h2>
+
+    <!-- INFO GRID — card style layout with icons -->
+    <div class="info-grid">
+
+      <div class="info-item">
+        <div class="info-icon">👤</div>
+        <div class="info-text">
+          <strong>Full Name</strong>
+          <span>Istiak Ahmed</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">🎓</div>
+        <div class="info-text">
+          <strong>University</strong>
+          <span>BRAC University</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">💻</div>
+        <div class="info-text">
+          <strong>Department</strong>
+          <span>Computer Science & Engineering</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <strong>Hometown</strong>
+          <span>Dhaka, Bangladesh</span>
+        </div>
+      </div>
+
+      <!-- INLINE CSS Example — Assignment requirement -->
+      <div class="info-item info-accent">
+        <!-- info-accent class দিয়ে accent border দিচ্ছি (Internal CSS তে define করা) -->
+        <div class="info-icon">📧</div>
+        <div class="info-text">
+          <strong>Email</strong>
+          <span>istiak@bracu.ac.bd</span>
+        </div>
+      </div>
+
+      <div class="info-item info-accent">
+        <div class="info-icon">🌐</div>
+        <div class="info-text">
+          <strong>Languages</strong>
+          <span>Bangla, English</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION SECTION ==================== -->
+  <section id="education">
+    <h2>Education</h2>
+
+    <table class="styled-table">
+      <!--
+        <table> দিয়ে টেবিল বানানো হয়।
+        Assignment বলেছে:
+        - Properly structured table
+        - Multi-line content in some rows
+        - Row/column merging (rowspan/colspan)
+        - Hover effects, striped rows, borders (CSS দিয়ে করবো)
+      -->
+
+      <thead>
+        <!-- <thead> = table head — heading row -->
+        <tr>
+          <!-- <tr> = table row (একটা সারি) -->
+          <th>Level</th>
+          <!-- <th> = table header cell (bold ও centered হয় automatically) -->
+          <th>Institution</th>
+          <th>Year</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- <tbody> = table body — data rows -->
+
+        <tr>
+          <td>Undergraduate</td>
+          <!-- <td> = table data cell (সাধারণ cell) -->
+          <td>BRAC University</td>
+          <td>2023 - Present</td>
+          <td>
+            Pursuing BSc in Computer Science & Engineering.<br>
+            Currently in my 3rd semester.<br>
+            Focus areas: Web Development, AI.
+            <!-- এটা multi-line content — Assignment requirement -->
+          </td>
+        </tr>
+
+        <tr>
+          <td>HSC</td>
+          <td>Dhaka College</td>
+          <td>2022</td>
+          <td>
+            Completed Higher Secondary Certificate.<br>
+            Group: Science<br>
+            GPA: 5.00
+          </td>
+        </tr>
+
+        <tr>
+          <td>SSC</td>
+          <td>Motijheel Ideal School</td>
+          <td>2020</td>
+          <td>
+            Completed Secondary School Certificate.<br>
+            Group: Science<br>
+            GPA: 5.00
+          </td>
+        </tr>
+
+        <!-- ROW MERGING Example — rowspan -->
+        <tr>
+          <td rowspan="2">Certifications</td>
+          <!--
+            rowspan="2" মানে এই cell 2টা row জুড়ে থাকবে।
+            Assignment বলেছে row/column merging করতে হবে।
+          -->
+          <td colspan="2">Online Courses</td>
+          <!--
+            colspan="2" মানে এই cell 2টা column জুড়ে থাকবে।
+          -->
+          <td>Web Development Bootcamp (Udemy)</td>
+        </tr>
+        <tr>
+          <!-- এই row তে প্রথম cell নেই কারণ উপরের row থেকে rowspan চলছে -->
+          <td colspan="2">Workshop</td>
+          <td>BRACU CSE Fest Hackathon 2024</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+  <section id="skills">
+    <h2>Technical Skills</h2>
+
+    <div class="skills-container">
+
+      <div class="skill-card">
+        <span class="skill-icon">⌨️</span>
+        <h3>Programming Languages</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">Java</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h3>Web Technologies</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🛠️</span>
+        <h3>Tools & Platforms</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Linux</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FAVORITES SECTION (LIST) ==================== -->
+  <section id="favorites">
+    <h2>My Favorites</h2>
+
+    <h3>Top 10 Favorite Movies</h3>
+    <!-- Assignment বলেছে কমপক্ষে একটা list রাখতে হবে -->
+
+    <ol class="movie-list">
+      <!--
+        movie-list class দিয়ে styled numbered list বানাচ্ছি।
+        CSS তে counter দিয়ে সুন্দর numbered badges দেখাবে।
+      -->
+      <li>The Shawshank Redemption</li>
+      <li>Inception</li>
+      <li>Interstellar</li>
+      <li>The Dark Knight</li>
+      <li>Forrest Gump</li>
+      <li>The Matrix</li>
+      <li>Fight Club</li>
+      <li>Parasite</li>
+      <li>The Godfather</li>
+      <li>Whiplash</li>
+    </ol>
+
+    <h3>Favorite Books</h3>
+    <ul>
+      <!-- <ul> = Unordered list (bullet points) -->
+      <li>Clean Code by Robert C. Martin</li>
+      <li>The Alchemist by Paulo Coelho</li>
+      <li>Atomic Habits by James Clear</li>
+    </ul>
+  </section>
+
+  <!-- ==================== USEFUL LINKS SECTION ==================== -->
+  <section id="links">
+    <h2>Useful Links</h2>
+    <!--
+      Assignment বলেছে কমপক্ষে 5টা hyperlink লাগবে:
+      1. একটা বাক্যের মধ্যে embedded (About Me section এ করেছি — BRACU link)
+      2. BRAC University এর link (About Me তে আছে)
+      3. CSE 391 Discord link
+      + আরও কিছু links
+    -->
+
+    <div class="links-section">
+      <div class="link-category">
+        <h3>University</h3>
+        <ul>
+          <li><a href="https://www.bracu.ac.bd" target="_blank" rel="noopener">BRAC University Official Website</a></li>
+          <li><a href="https://www.bracu.ac.bd/academics/departments/computer-science-and-engineering" target="_blank" rel="noopener">CSE Department - BRACU</a></li>
+        </ul>
+      </div>
+
+      <div class="link-category">
+        <h3>Course</h3>
+        <ul>
+          <li><a href="https://discord.gg/cse391" target="_blank" rel="noopener">CSE 391 Discord Page</a></li>
+          <!-- Assignment বলেছে CSE 391 Discord link থাকতে হবে -->
+          <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C HTML Validator</a></li>
+        </ul>
+      </div>
+
+      <div class="link-category">
+        <h3>Learning Resources</h3>
+        <ul>
+          <li><a href="https://developer.mozilla.org" target="_blank" rel="noopener">MDN Web Docs</a></li>
+          <li><a href="https://www.w3schools.com" target="_blank" rel="noopener">W3Schools</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDULE TABLE ==================== -->
+  <section id="schedule">
+    <h2>Weekly Schedule</h2>
+    <!-- একটা বাড়তি table — responsive দেখানোর জন্য -->
+
+    <div class="table-responsive">
+      <!-- এই div টা table কে responsive করার জন্য -->
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Morning</th>
+            <th>Afternoon</th>
+            <th>Evening</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sunday</td>
+            <td>CSE 391 Lab</td>
+            <td>Self Study</td>
+            <td>Coding Practice</td>
+          </tr>
+          <tr>
+            <td>Monday</td>
+            <td>Math Class</td>
+            <td>CSE 391 Lecture</td>
+            <td>Project Work</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td>Physics Lab</td>
+            <td>Free Time</td>
+            <td>Reading</td>
+          </tr>
+          <tr>
+            <td>Wednesday</td>
+            <td>Math Class</td>
+            <td>Group Study</td>
+            <td>Gaming</td>
+          </tr>
+          <tr>
+            <td>Thursday</td>
+            <td>CSE 391 Lecture</td>
+            <td>Library</td>
+            <td>Rest</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== IMAGES SECTION ==================== -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <!--
+      Assignment বলেছে কমপক্ষে 2 টা image:
+      - 1 টা locally stored (photo.jpg — header এ আছে)
+      - বাকিগুলো web থেকে linked হতে পারে
+    -->
+
+    <div class="gallery-container">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="Coding Setup">
+        <!-- এটা web থেকে linked image -->
+        <p>My Coding Setup Inspiration</p>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c476?w=400" alt="BRACU Campus">
+        <!-- আরেকটা web image -->
+        <p>Campus Life</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION (BONUS - Contact Form) ==================== -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <!--
+      BONUS: Contact Form তৈরি করা হলো।
+      <form> দিয়ে form বানানো হয়।
+      action="mailto:..." দিলে email পাঠানোর চেষ্টা করবে।
+    -->
+
+    <form id="contact-form" action="https://formsubmit.co/istiakahmed.xx@gmail.com" method="POST" class="contact-form">
+      <input type="hidden" name="_subject" value="New Contact Form Message!">
+      <input type="hidden" name="_captcha" value="false">
+
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <!-- <label> হলো input field এর নাম/description -->
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        <!--
+          <input> দিয়ে user থেকে input নেওয়া হয়।
+          type="text" = সাধারণ text input
+          placeholder="..." = input box এ হালকা hint text দেখায়
+          required = এটা না ভরলে submit হবে না
+        -->
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <!-- type="email" = email format চেক করবে -->
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+        <!-- <textarea> হলো বড় text input — multiple lines লেখা যায় -->
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- ==================== SUCCESS NOTIFICATION POPUP ==================== -->
+  <div id="toast" class="toast-notification">
+    <span class="toast-icon">✅</span>
+    <span>Email sent successfully!</span>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="main-footer">
+    <!--
+      <footer> হলো পেজের একদম নিচের অংশ।
+      Assignment বলেছে:
+      - Copyright information থাকতে হবে
+      - JavaScript দিয়ে page location ও last modified date দেখাতে হবে
+    -->
+
+    <p>&copy; 2025 Istiak Ahmed. All rights reserved.</p>
+    <!-- &copy; হলো © symbol -->
+
+    <p id="page-location"></p>
+    <p id="last-modified"></p>
+
+    <!-- JavaScript: পেজের location ও last modified date দেখানো -->
+    <script>
+      // document.getElementById("...") দিয়ে HTML element কে ধরি
+      // .textContent দিয়ে সেই element এ text বসাই
+
+      // পেজের URL/location দেখাও
+      document.getElementById("page-location").textContent = "Page URL: " + window.location.href;
+      // window.location.href = পেজের full URL
+
+      // পেজ সর্বশেষ কবে modify হয়েছে সেটা দেখাও
+      document.getElementById("last-modified").textContent = "Last Modified: " + document.lastModified;
+      // document.lastModified = ফাইল সর্বশেষ কবে change হয়েছে
+    </script>
+  </footer>
+
+  <!-- ==================== DARK/LIGHT MODE TOGGLE (BONUS) ==================== -->
+  <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  <!--
+    BONUS: Dark/Light mode toggle button
+    onclick="toggleTheme()" = button এ click করলে toggleTheme() function চলবে
+  -->
+
+  <script>
+    // ===== AJAX Form Submit — redirect না করে popup দেখাবে =====
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault(); // normal submit বন্ধ
+      var form = this;
+      var btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function(response) {
+        if (response.ok) {
+          showToast();
+          form.reset();
+        } else {
+          alert('Something went wrong. Please try again.');
+        }
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+      }).catch(function() {
+        alert('Network error. Please check your connection.');
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+      });
+    });
+
+    function showToast() {
+      var toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    function toggleTheme() {
+      // document.body = পুরো <body> element
+      // classList.toggle("dark-mode") = "dark-mode" class আছে কি না চেক করে
+      // থাকলে সরায়, না থাকলে যোগ করে
+      document.body.classList.toggle("dark-mode");
+
+      // button এর text বদলাও
+      var btn = document.getElementById("theme-toggle");
+      if (document.body.classList.contains("dark-mode")) {
+        btn.textContent = "☀️ Light Mode";
+      } else {
+        btn.textContent = "🌙 Dark Mode";
+      }
+    }
+  </script>
+
+</body>
+</html>
